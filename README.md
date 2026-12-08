@@ -148,4 +148,5 @@ This repository intentionally has no CI workflows, so you would run those packag
 
 ## What was verified in this checkout
 
-See the notes at the bottom of the agent report that shipped with this change. In short: **lookup unit tests are meant to run on any OS**; **the MSIX/WinAppSDK extension cannot be compiled or sideloaded except on Windows**.
+- **Tested:** `dotnet test DomainCheck.Tests/DomainCheck.Tests.csproj` on Linux with .NET 8 — 47 tests passed (RDAP status mapping, query parsing, TLD list, candidate order, IANA bootstrap JSON, fake-HTTP lookup/cache).
+- **Not compiled / not run:** the `DomainCheck` WinAppSDK/MSIX project (needs Windows + Visual Studio workloads). Command Palette UI, sideload, and live registry RDAP calls were not exercised here.
