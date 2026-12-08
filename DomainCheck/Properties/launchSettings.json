@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "DomainCheck (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "DomainCheck (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+## Visual Studio / .NET
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+TestResults/
+*.nupkg
+*.snupk
+project.lock.json
+project.fragment.lock.json
+
+## Build output
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+
+## Secrets / local certs
+*.pfx
+*.p12
+*.key
+*.cer
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
