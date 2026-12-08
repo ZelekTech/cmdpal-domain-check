@@ -19,22 +19,16 @@ internal sealed partial class DomainFallbackItem : FallbackCommandItem
 
     public override void UpdateQuery(string query)
     {
-        if (!DomainQueryParser.TryParseCommand(query, out var lookup))
+        if (!DomainQueryParser.TryParseFallbackLookup(query, out var lookup))
         {
             Title = string.Empty;
             Subtitle = string.Empty;
+            _page.SeedQuery(string.Empty);
             return;
         }
 
         _page.SeedQuery(lookup);
-        if (string.IsNullOrWhiteSpace(lookup))
-        {
-            Title = "Check domain availability";
-            Subtitle = "Type a name after domain, e.g. domain ellisteam";
-            return;
-        }
-
-        Title = $"Check domain: {lookup}";
-        Subtitle = "Look up availability via RDAP";
+        Title = $"Check {lookup}";
+        Subtitle = "RDAP availability";
     }
 }

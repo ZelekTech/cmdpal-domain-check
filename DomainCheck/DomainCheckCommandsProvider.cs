@@ -29,7 +29,7 @@ public partial class DomainCheckCommandsProvider : CommandProvider
             new CommandItem(page)
             {
                 Title = "Check domain",
-                Subtitle = "domain ellisteam  ·  RDAP availability",
+                Subtitle = "domain mybusiness  ·  RDAP availability",
                 MoreCommands = [new CommandContextItem(_settingsManager.Settings.SettingsPage)],
             },
         ];

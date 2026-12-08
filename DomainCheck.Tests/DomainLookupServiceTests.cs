@@ -12,9 +12,9 @@ public class DomainLookupServiceTests
         {
             StatusByUrl =
             {
-                ["https://rdap.example/com/domain/ellisteam.com"] = RdapHttpResult.Ok(404),
-                ["https://rdap.example/com/domain/ellisteam.net"] = RdapHttpResult.Ok(200),
-                ["https://rdap.example/org/domain/ellisteam.org"] = RdapHttpResult.Ok(429),
+                ["https://rdap.example/com/domain/mybusiness.com"] = RdapHttpResult.Ok(404),
+                ["https://rdap.example/com/domain/mybusiness.net"] = RdapHttpResult.Ok(200),
+                ["https://rdap.example/org/domain/mybusiness.org"] = RdapHttpResult.Ok(429),
             },
         };
         var bootstrap = new FakeBootstrap
@@ -28,11 +28,11 @@ public class DomainLookupServiceTests
         };
 
         var service = new DomainLookupService(http, bootstrap, TimeSpan.FromMinutes(2));
-        var results = await service.LookupAsync("ellisteam", ["com", "net", "org"], CancellationToken.None);
+        var results = await service.LookupAsync("mybusiness", ["com", "net", "org"], CancellationToken.None);
 
         Assert.Equal(3, results.Count);
         Assert.Equal(DomainStatus.Available, results[0].Status);
-        Assert.Equal("ellisteam.com", results[0].Domain);
+        Assert.Equal("mybusiness.com", results[0].Domain);
         Assert.Equal(DomainStatus.Taken, results[1].Status);
         Assert.Equal(DomainStatus.Unknown, results[2].Status);
         Assert.Equal(3, http.StatusCalls);
@@ -46,14 +46,14 @@ public class DomainLookupServiceTests
         {
             StatusByUrl =
             {
-                ["https://rdap.example/com/domain/ellisteam.com"] = RdapHttpResult.Ok(200),
+                ["https://rdap.example/com/domain/mybusiness.com"] = RdapHttpResult.Ok(200),
             },
         };
         var bootstrap = new FakeBootstrap { BaseByTld = { ["com"] = "https://rdap.example/com/" } };
         var service = new DomainLookupService(http, bootstrap, TimeSpan.FromMinutes(2));
 
-        await service.LookupAsync("ellisteam.com", ["com"], CancellationToken.None);
-        await service.LookupAsync("ellisteam.com", ["com"], CancellationToken.None);
+        await service.LookupAsync("mybusiness.com", ["com"], CancellationToken.None);
+        await service.LookupAsync("mybusiness.com", ["com"], CancellationToken.None);
 
         Assert.Equal(1, http.StatusCalls);
     }
@@ -65,7 +65,7 @@ public class DomainLookupServiceTests
         var bootstrap = new FakeBootstrap();
         var service = new DomainLookupService(http, bootstrap);
 
-        var results = await service.LookupAsync("ellisteam.zz", ["zz"], CancellationToken.None);
+        var results = await service.LookupAsync("mybusiness.zz", ["zz"], CancellationToken.None);
 
         Assert.Single(results);
         Assert.Equal(DomainStatus.Unknown, results[0].Status);

@@ -7,7 +7,7 @@ using Microsoft.CommandPalette.Extensions.Toolkit;
 
 namespace DomainCheck;
 
-internal sealed partial class DomainCheckPage : DynamicListPage
+internal sealed partial class DomainCheckPage : DynamicListPage, IDisposable
 {
     private const int DebounceMs = 280;
 
@@ -26,9 +26,16 @@ internal sealed partial class DomainCheckPage : DynamicListPage
         Icon = new IconInfo("\uE774");
         Title = "Check domain";
         Name = "Check";
-        PlaceholderText = "ellisteam or ellisteam.com";
+        PlaceholderText = "mybusiness or mybusiness.com";
         _helpItems = CreateHelpItems();
         _items = _helpItems;
+    }
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = null;
     }
 
     public void SeedQuery(string query) => _seedQuery = query;
@@ -116,7 +123,7 @@ internal sealed partial class DomainCheckPage : DynamicListPage
         new ListItem(new NoOpCommand())
         {
             Title = "Type a name to check availability",
-            Subtitle = "Examples: ellisteam  ·  ellisteam.com  ·  from home: domain ellisteam",
+            Subtitle = "Examples: mybusiness  ·  mybusiness.com  ·  from home: domain mybusiness",
         },
         new ListItem(new NoOpCommand())
         {

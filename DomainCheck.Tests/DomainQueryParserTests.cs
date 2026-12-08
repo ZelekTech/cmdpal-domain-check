@@ -8,11 +8,12 @@ public class DomainQueryParserTests
     [Theory]
     [InlineData("domain", true, "")]
     [InlineData("DOMAIN", true, "")]
-    [InlineData("domain ellisteam", true, "ellisteam")]
-    [InlineData("domain  ellisteam.com", true, "ellisteam.com")]
-    [InlineData("domain\tellisteam", true, "ellisteam")]
-    [InlineData("ellisteam", false, "")]
-    [InlineData("domains ellisteam", false, "")]
+    [InlineData("domain ", true, "")]
+    [InlineData("domain mybusiness", true, "mybusiness")]
+    [InlineData("domain  mybusiness.com", true, "mybusiness.com")]
+    [InlineData("domain\tmybusiness", true, "mybusiness")]
+    [InlineData("mybusiness", false, "")]
+    [InlineData("domains mybusiness", false, "")]
     [InlineData("", false, "")]
     [InlineData(null, false, "")]
     public void Command_prefix_is_stripped(string? query, bool expected, string lookup)
@@ -22,24 +23,41 @@ public class DomainQueryParserTests
         Assert.Equal(lookup, text);
     }
 
+    [Theory]
+    [InlineData("domain", false, "")]
+    [InlineData("DOMAIN", false, "")]
+    [InlineData("domain ", false, "")]
+    [InlineData("domain\t", false, "")]
+    [InlineData("domain mybusiness", true, "mybusiness")]
+    [InlineData("domain  mybusiness.com", true, "mybusiness.com")]
+    [InlineData("mybusiness", false, "")]
+    [InlineData("", false, "")]
+    [InlineData(null, false, "")]
+    public void Fallback_is_hidden_unless_a_name_follows_domain(string? query, bool expected, string lookup)
+    {
+        var ok = DomainQueryParser.TryParseFallbackLookup(query, out var text);
+        Assert.Equal(expected, ok);
+        Assert.Equal(lookup, text);
+    }
+
     [Fact]
     public void Bare_label_has_no_preferred_tld()
     {
-        var query = DomainQueryParser.Parse("ellisteam");
+        var query = DomainQueryParser.Parse("mybusiness");
         Assert.NotNull(query);
-        Assert.Equal("ellisteam", query!.Label);
+        Assert.Equal("mybusiness", query!.Label);
         Assert.Null(query.PreferredTld);
-        Assert.Equal("ellisteam", query.DisplayName);
+        Assert.Equal("mybusiness", query.DisplayName);
     }
 
     [Fact]
     public void Full_domain_splits_label_and_tld()
     {
-        var query = DomainQueryParser.Parse("ellisteam.com");
+        var query = DomainQueryParser.Parse("mybusiness.com");
         Assert.NotNull(query);
-        Assert.Equal("ellisteam", query!.Label);
+        Assert.Equal("mybusiness", query!.Label);
         Assert.Equal("com", query.PreferredTld);
-        Assert.Equal("ellisteam.com", query.DisplayName);
+        Assert.Equal("mybusiness.com", query.DisplayName);
     }
 
     [Fact]

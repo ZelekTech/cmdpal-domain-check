@@ -20,7 +20,7 @@ internal static class DomainResultItems
                 new ListItem(new NoOpCommand())
                 {
                     Title = $"Couldn't parse \"{rawQuery}\" as a domain",
-                    Subtitle = "Try a label like ellisteam or a name like ellisteam.com",
+                    Subtitle = "Try a label like mybusiness or a name like mybusiness.com",
                 },
             ];
         }

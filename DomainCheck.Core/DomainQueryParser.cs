@@ -8,8 +8,9 @@ public static class DomainQueryParser
 
     /// <summary>
     /// Strips the <c>domain</c> command word used in Command Palette
-    /// (<c>domain ellisteam</c> or <c>domain ellisteam.com</c>).
+    /// (<c>domain mybusiness</c> or <c>domain mybusiness.com</c>).
     /// Returns false when the query is not this command.
+    /// Bare <c>domain</c> still matches, with an empty lookup.
     /// </summary>
     public static bool TryParseCommand(string? query, out string lookupText)
     {
@@ -34,6 +35,22 @@ public static class DomainQueryParser
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// True when the home-list fallback should appear: <c>domain {name}</c>
+    /// with a non-empty name. Bare <c>domain</c> is hidden so it does not
+    /// duplicate the top-level page.
+    /// </summary>
+    public static bool TryParseFallbackLookup(string? query, out string lookupText)
+    {
+        if (!TryParseCommand(query, out lookupText) || string.IsNullOrWhiteSpace(lookupText))
+        {
+            lookupText = string.Empty;
+            return false;
+        }
+
+        return true;
     }
 
     public static DomainQuery? Parse(string? input)

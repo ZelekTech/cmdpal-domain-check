@@ -13,7 +13,7 @@ internal sealed partial class SettingsManager : JsonSettingsManager
     private readonly TextSetting _tlds = new(
         Namespaced(nameof(Tlds)),
         "TLD list",
-        "Comma-separated TLDs to check for a bare name such as ellisteam.",
+        "Comma-separated TLDs to check for a bare name such as mybusiness.",
         string.Join(", ", TldList.Default));
 
     private readonly TextSetting _registrarUrl = new(

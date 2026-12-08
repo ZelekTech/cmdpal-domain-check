@@ -2,7 +2,7 @@
 
 A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/command-palette/overview) extension that looks up domain name availability from the Command Palette (`Win`+`Alt`+`Space`).
 
-Type **`domain ellisteam`** or **`domain ellisteam.com`**, or open **Check domain** and type a name. Each candidate TLD is listed as **Available**, **Taken**, or **Unknown**.
+Type **`domain mybusiness`** or **`domain mybusiness.com`**, or open **Check domain** and type a name. Each candidate TLD is listed as **Available**, **Taken**, or **Unknown**.
 
 ## How it works
 
@@ -41,7 +41,7 @@ From the command’s context menu, or Command Palette extension settings:
 
 Use `{domain}` as the placeholder. Separate TLDs with commas, spaces, or semicolons.
 
-Optional: in Command Palette, assign the **Check domain** command a **direct alias** of `domain` so typing `domain ` jumps into the page. The fallback command already handles `domain ellisteam` from the home list without an alias.
+Optional: in Command Palette, assign the **Check domain** command a **direct alias** of `domain` so typing `domain ` jumps into the page. The fallback item appears for **`domain mybusiness`** on the home list (not for bare **`domain`**, which would duplicate the top-level page).
 
 ## Repository layout
 
@@ -84,7 +84,7 @@ The packaged extension **must be built on Windows**. You need:
 3. Select the launch profile **DomainCheck (Package)** — not Unpackaged.
 4. **Build → Deploy DomainCheck** (a normal Build is not enough).
 5. Open Command Palette (`Win`+`Alt`+`Space`), run **Reload Command Palette extensions**.
-6. Run **Check domain**, or type `domain ellisteam`.
+6. Run **Check domain**, or type `domain mybusiness`.
 
 After code changes: Deploy again, then Reload.
 
